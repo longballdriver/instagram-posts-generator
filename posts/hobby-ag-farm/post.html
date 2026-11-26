@@ -1,104 +1,151 @@
 <!DOCTYPE html>
-<html><head><meta charset="utf-8"><title>Hobby Ag Farm – Instagram carousel</title>
+<html><head><meta charset="utf-8"><title>Hobby Ag Farm – Order Now campaign</title>
+<!--
+  Swap any photo by replacing the file in ./photos (keep the same name) and run: node render.js
+  Stock photos are from Unsplash (Unsplash License). Replace with the farm's own photos when available.
+-->
 <style>
-  :root{--green:#2f4a2c;--deep:#1f331d;--cream:#f6f0e3;--wheat:#d9a441;--barn:#9b3b2a;--ink:#2a2a22}
+  :root{--green:#2f4a2c;--deep:#1f331d;--cream:#f6f0e3;--wheat:#e0aa45;--barn:#9b3b2a;--ink:#2a2a22}
   *{box-sizing:border-box;margin:0;padding:0}
-  body{background:#ccc;font-family:Inter,sans-serif;color:var(--ink)}
-  .slide{width:1080px;height:1350px;position:relative;overflow:hidden;margin:0 auto 40px}
-  .serif{font-family:"Bitstream Charter",Caladea,serif}
-  .tag{display:inline-block;font-weight:700;letter-spacing:.18em;text-transform:uppercase;font-size:24px}
-  .handle{position:absolute;bottom:56px;left:0;right:0;text-align:center;font-size:26px;letter-spacing:.08em;font-weight:600}
-  .dots{position:absolute;bottom:110px;left:0;right:0;display:flex;gap:12px;justify-content:center}
-  .dots i{width:12px;height:12px;border-radius:50%;background:currentColor;opacity:.3}
-  .dots i.on{opacity:1}
+  body{background:#bbb;font-family:Inter,sans-serif;color:var(--cream)}
+  .slide{width:1080px;height:1350px;position:relative;overflow:hidden;margin:0 auto 40px;background:var(--deep)}
+  .story{height:1920px}
+  .photo{position:absolute;inset:0;background-size:cover;background-position:center}
+  .shade{position:absolute;inset:0}
+  .serif{font-family:"Bitstream Charter",Caladea,serif;font-weight:700}
+  .kicker{font-weight:800;letter-spacing:.2em;text-transform:uppercase;font-size:24px;color:var(--wheat)}
+  .brand{position:absolute;top:56px;left:64px;right:64px;display:flex;justify-content:space-between;align-items:center;font-weight:700;letter-spacing:.14em;font-size:22px;text-transform:uppercase}
+  .brand .logo{display:flex;align-items:center;gap:14px}
+  .brand .logo b{width:52px;height:52px;border-radius:50%;background:var(--cream);color:var(--deep);display:grid;place-items:center;font-family:"Bitstream Charter",serif;font-size:24px;letter-spacing:0}
+  .brand .count{opacity:.85}
+  .content{position:absolute;left:72px;right:72px;bottom:72px}
+  h1{font-size:112px;line-height:1;margin:18px 0 24px}
+  h2{font-size:96px;line-height:1.02;margin:16px 0 22px}
+  .lede{font-size:34px;line-height:1.4;max-width:880px;opacity:.95}
+  .chips{display:flex;flex-wrap:wrap;gap:14px;margin:30px 0 0}
+  .chips span{border:2px solid rgba(246,240,227,.7);border-radius:999px;padding:10px 22px;font-size:24px;font-weight:600}
+  /* the Order Now button */
+  .order{display:flex;align-items:center;gap:22px;margin-top:40px}
+  .btn{display:inline-flex;align-items:center;gap:18px;background:var(--wheat);color:var(--deep);font-weight:800;font-size:36px;letter-spacing:.04em;padding:26px 44px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+  .btn svg{width:34px;height:34px}
+  .url{font-size:26px;line-height:1.35;font-weight:600}
+  .url small{display:block;font-size:22px;opacity:.8;font-weight:500}
 
-  /* slide 1 */
-  #s1{background:var(--green);color:var(--cream)}
-  #s1 .sun{position:absolute;width:760px;height:760px;border-radius:50%;background:var(--wheat);left:160px;top:640px;opacity:.95}
-  #s1 .hill1{position:absolute;left:-200px;right:-200px;top:900px;height:700px;border-radius:50% 50% 0 0;background:#4c6b3c}
-  #s1 .hill2{position:absolute;left:-400px;width:1300px;top:1000px;height:700px;border-radius:50% 50% 0 0;background:var(--deep)}
-  #s1 .top{position:absolute;top:110px;left:90px;right:90px;text-align:center}
-  #s1 h1{font-size:132px;line-height:1;margin:34px 0 30px;font-weight:700}
-  #s1 p.sub{font-size:38px;line-height:1.4;opacity:.92}
-  #s1 .badges{position:absolute;top:1080px;left:0;right:0;display:flex;gap:18px;justify-content:center;flex-wrap:wrap;padding:0 80px}
-  #s1 .badges span{background:var(--cream);color:var(--deep);font-weight:700;font-size:28px;padding:16px 28px;border-radius:999px}
+  /* slide-specific */
+  #s1 .shade{background:linear-gradient(180deg,rgba(20,32,18,.55) 0%,rgba(20,32,18,0) 28%,rgba(20,32,18,.15) 45%,rgba(20,32,18,.92) 78%)}
+  #s1 .photo{background-position:45% center}
+  .side .shade{background:linear-gradient(180deg,rgba(15,24,14,.45) 0%,rgba(15,24,14,0) 22%,rgba(15,24,14,.2) 45%,rgba(15,24,14,.95) 80%)}
+  #s4 .split{position:absolute;inset:0;display:grid;grid-template-rows:1fr 1fr}
+  #s4 .split div{background-size:cover;background-position:center}
+  #s4 .row2{display:grid;grid-template-columns:1fr 1fr}
+  #s4 .row2 div{background-size:cover;background-position:center}
 
-  /* slide 2 */
-  #s2{background:var(--cream)}
-  #s2 header{padding:80px 90px 30px;text-align:center}
-  #s2 .tag{color:var(--barn)}
-  #s2 h2{font-size:84px;color:var(--deep);line-height:1.05;margin-top:18px}
-  #s2 .grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:10px 80px}
-  #s2 .card{background:#fff;border:3px solid var(--green);border-radius:28px;padding:28px 32px 26px;min-height:0}
-  #s2 .card .em{font-size:56px;line-height:1}
-  #s2 .card h3{font-size:38px;color:var(--deep);margin:12px 0 8px}
-  #s2 .card p{font-size:25px;line-height:1.4;color:#4a4a3e}
-  #s2 .foot{text-align:center;font-size:28px;font-weight:700;color:var(--green);margin-top:30px;letter-spacing:.04em}
-  #s2 .handle,#s2 .dots{color:var(--green)}
+  #s5{background:var(--cream);color:var(--ink)}
+  #s5 .top{position:absolute;inset:0 0 auto 0;height:520px}
+  #s5 .top .shade{background:linear-gradient(180deg,rgba(31,51,29,.35),rgba(31,51,29,.85))}
+  #s5 .top .t{position:absolute;left:72px;right:72px;bottom:46px;color:var(--cream)}
+  #s5 .top h2{margin:12px 0 0;font-size:88px}
+  #s5 .steps{position:absolute;top:560px;left:72px;right:72px}
+  #s5 .step{display:flex;gap:28px;align-items:flex-start;padding:20px 0;border-bottom:2px dashed #d8ccb3}
+  #s5 .step:last-child{border:0}
+  #s5 .n{flex:0 0 66px;height:66px;border-radius:50%;background:var(--green);color:var(--cream);display:grid;place-items:center;font-size:32px;font-weight:800}
+  #s5 .step h3{font-size:36px;color:var(--deep);margin-bottom:4px}
+  #s5 .step p{font-size:26px;line-height:1.4;color:#4c4a3e}
+  #s5 .bottom{position:absolute;left:72px;right:72px;bottom:64px;display:flex;align-items:center;justify-content:space-between;gap:30px}
+  #s5 .qr{background:#fff;border-radius:22px;padding:14px;width:200px;height:200px;box-shadow:0 6px 20px rgba(0,0,0,.12)}
+  #s5 .qr img{width:100%;height:100%}
+  #s5 .qrlabel{font-size:20px;font-weight:700;color:var(--green);text-align:center;margin-top:8px;letter-spacing:.06em}
+  #s5 .btn{background:var(--barn);color:var(--cream)}
+  #s5 .url{color:var(--deep);margin-top:16px}
 
-  /* slide 3 */
-  #s3{background:var(--barn);color:var(--cream)}
-  #s3 header{padding:72px 90px 20px;text-align:center}
-  #s3 .tag{color:var(--wheat)}
-  #s3 h2{font-size:80px;line-height:1.05;margin-top:18px}
-  #s3 .box{margin:20px 80px 0;background:var(--cream);color:var(--ink);border-radius:28px;padding:26px 44px}
-  #s3 .box h3{font-size:38px;color:var(--barn);margin-bottom:8px;display:flex;align-items:center;gap:16px}
-  #s3 .row{display:flex;justify-content:space-between;font-size:28px;padding:7px 0;border-bottom:2px dashed #d8ccb3}
-  #s3 .row:last-child{border:0}
-  #s3 .row b{color:var(--deep)}
-  #s3 .box p{font-size:28px;line-height:1.45}
-  #s3 .cta{margin:28px 80px 0;text-align:center;font-size:30px;line-height:1.5}
-  #s3 .cta b{color:var(--wheat)}
-  #s2,#s3{display:flex;flex-direction:column;justify-content:center;padding-bottom:20px}
-  #s2 header,#s3 header{padding-top:0}
+  /* story */
+  #story .shade{background:linear-gradient(180deg,rgba(15,24,14,.6) 0%,rgba(15,24,14,.05) 25%,rgba(15,24,14,.25) 50%,rgba(15,24,14,.95) 78%)}
+  #story .content{bottom:150px}
+  #story h1{font-size:120px}
+  #story .sticker{margin-top:46px;border:4px dashed rgba(246,240,227,.85);border-radius:28px;height:150px;display:grid;place-items:center;text-align:center;font-size:28px;font-weight:700;letter-spacing:.06em}
+  #story .sticker small{display:block;font-size:22px;font-weight:500;opacity:.85;letter-spacing:0;margin-top:6px}
+  #story .arrow{font-size:60px;text-align:center;margin-top:20px;animation:none}
 </style></head><body>
 
-<!-- SLIDE 1 — cover -->
+<!-- arrow icon reused in buttons -->
+<svg width="0" height="0" style="position:absolute"><symbol id="arr" viewBox="0 0 24 24"><path d="M4 12h15m-6-7 7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
+
+<!-- 1 — HOOK -->
 <section class="slide" id="s1">
-  <div class="sun"></div><div class="hill1"></div><div class="hill2"></div>
-  <div class="top">
-    <span class="tag">Hobby Ag Farm · Lykens, PA</span>
+  <div class="photo" style="background-image:url(photos/cattle-sunset.jpg)"></div><div class="shade"></div>
+  <div class="brand"><span class="logo"><b>HA</b>Hobby Ag Farm</span><span class="count">Lykens, PA</span></div>
+  <div class="content">
+    <span class="kicker">Farm-fresh · Order online</span>
     <h1 class="serif">Real food,<br>raised right.</h1>
-    <p class="sub">Grass-fed, pasture-raised &amp; raw dairy<br>from the heart of Lykens Valley 🌾</p>
+    <p class="lede">Grass-fed beef, raw A2 milk &amp; pastured eggs from Lykens Valley. Order online and pick up at the farm or get it delivered.</p>
+    <div class="order"><span class="btn">ORDER NOW <svg><use href="#arr"/></svg></span><span class="url">hobbyag.com<small>Link in bio · Swipe for more →</small></span></div>
   </div>
-  <div class="badges"><span>No hormones</span><span>No antibiotics</span><span>Corn &amp; soy-free eggs</span></div>
-  <div class="dots"><i class="on"></i><i></i><i></i></div>
-  <div class="handle">SWIPE TO SEE WHAT'S ON THE FARM →</div>
 </section>
 
-<!-- SLIDE 2 — products -->
-<section class="slide" id="s2">
-  <header><span class="tag">From our pastures</span><h2 class="serif">What we're raising</h2></header>
-  <div class="grid">
-    <div class="card"><div class="em">🐄</div><h3>Grass-Fed Beef</h3><p>100% grass-fed. No hormones, no antibiotics.</p></div>
-    <div class="card"><div class="em">🥛</div><h3>Raw A2 Milk</h3><p>Grass-fed A2 milk from our neighboring Amish family dairy.</p></div>
-    <div class="card"><div class="em">🧀</div><h3>Cheese &amp; Yogurt</h3><p>Raw A2 yogurt and artisan cheeses.</p></div>
-    <div class="card"><div class="em">🥚</div><h3>Pastured Eggs</h3><p>Corn- &amp; soy-free, from hens on pasture.</p></div>
-    <div class="card"><div class="em">🐓</div><h3>Pastured Chicken</h3><p>Pasture-raised for real flavor.</p></div>
-    <div class="card"><div class="em">🐖</div><h3>Pastured Pork</h3><p>Raised on pasture, the way it should be.</p></div>
+<!-- 2 — BEEF -->
+<section class="slide side" id="s2">
+  <div class="photo" style="background-image:url(photos/steaks.jpg)"></div><div class="shade"></div>
+  <div class="brand"><span class="logo"><b>HA</b>Hobby Ag Farm</span><span class="count">2 / 5</span></div>
+  <div class="content">
+    <span class="kicker">🐄 100% Grass-fed</span>
+    <h2 class="serif">Grass-fed beef</h2>
+    <p class="lede">Raised on pasture with no hormones and no antibiotics.</p>
+    <div class="order"><span class="btn">ORDER BEEF <svg><use href="#arr"/></svg></span><span class="url">hobbyag.com/store<small>Tap the link in our bio</small></span></div>
   </div>
-  <div class="foot">ORDER ONLINE AT HOBBYAG.COM · @HOBBYAG.PA</div>
-    </section>
+</section>
 
-<!-- SLIDE 3 — store, pickup & events -->
-<section class="slide" id="s3">
-  <header><span class="tag">Visit the farm</span><h2 class="serif">Store, pickup &amp;<br>farm tours</h2></header>
-  <div class="box">
-    <h3>🏡 On-Farm Store</h3>
-    <div class="row"><span>Monday – Saturday</span><b>8 AM – 6 PM</b></div>
-    <div class="row"><span>Sunday</span><b>Closed</b></div>
-    <div class="row"><span>Self-serve favorites</span><b>Always stocked</b></div>
+<!-- 3 — RAW MILK -->
+<section class="slide side" id="s3">
+  <div class="photo" style="background-image:url(photos/milk-pour.jpg);background-position:70% center"></div><div class="shade"></div>
+  <div class="brand"><span class="logo"><b>HA</b>Hobby Ag Farm</span><span class="count">3 / 5</span></div>
+  <div class="content">
+    <span class="kicker">🥛 Grass-fed · A2</span>
+    <h2 class="serif">Raw A2 milk,<br>yogurt &amp; cheese</h2>
+    <p class="lede">Grass-fed A2 milk from our neighboring Amish family dairy, plus raw A2 yogurt and artisan cheeses.</p>
+    <div class="order"><span class="btn">ORDER DAIRY <svg><use href="#arr"/></svg></span><span class="url">hobbyag.com/store<small>Tap the link in our bio</small></span></div>
   </div>
-  <div class="box">
-    <h3>🛒 Online Order Pickup</h3>
-    <div class="row"><span>Monday</span><b>3 PM – 7 PM</b></div>
-    <div class="row"><span>Tuesday</span><b>8 AM – 7 PM</b></div>
-    <div class="row"><span>Also available</span><b>Local pickup &amp; delivery</b></div>
+</section>
+
+<!-- 4 — EGGS, CHICKEN, PORK -->
+<section class="slide side" id="s4">
+  <div class="split">
+    <div style="background-image:url(photos/eggs-straw.jpg)"></div>
+    <div class="row2"><div style="background-image:url(photos/hens.jpg)"></div><div style="background-image:url(photos/piglet.jpg)"></div></div>
+  </div><div class="shade"></div>
+  <div class="brand"><span class="logo"><b>HA</b>Hobby Ag Farm</span><span class="count">4 / 5</span></div>
+  <div class="content">
+    <span class="kicker">🥚 Pasture-raised</span>
+    <h2 class="serif">Eggs, chicken<br>&amp; pork</h2>
+    <p class="lede">Corn- and soy-free pastured eggs, plus pastured chicken and pork.</p>
+    <div class="order"><span class="btn">ORDER NOW <svg><use href="#arr"/></svg></span><span class="url">hobbyag.com/store<small>Tap the link in our bio</small></span></div>
   </div>
-  <div class="box">
-    <h3>🚜 Farm Tours &amp; Events</h3>
-    <p>We welcome customers for scheduled events &amp; farm tours. Message us to book a visit!</p>
+</section>
+
+<!-- 5 — HOW TO ORDER -->
+<section class="slide" id="s5">
+  <div class="top"><div class="photo" style="background-image:url(photos/field-sunrise.jpg)"></div><div class="shade"></div>
+    <div class="t"><span class="kicker">Ordering is easy</span><h2 class="serif">Order online in 3 steps</h2></div></div>
+  <div class="steps">
+    <div class="step"><span class="n">1</span><div><h3>Tap the link in our bio</h3><p>Or go to <b>hobbyag.com/store</b>. On Facebook, tap the link in this post.</p></div></div>
+    <div class="step"><span class="n">2</span><div><h3>Fill your cart</h3><p>Beef, raw A2 dairy, eggs, chicken and pork.</p></div></div>
+    <div class="step"><span class="n">3</span><div><h3>Pick up or get it delivered</h3><p>Farm pickup Mon 3–7 PM or Tue 8 AM–7 PM. Local pickup &amp; home delivery available.</p></div></div>
   </div>
-  <div class="cta">📍 134 Short Lane, Lykens, PA 17048<br>📞 717-805-9815 · <b>hobbyag.com</b></div>
-    </section>
+  <div class="bottom">
+    <div><span class="btn">ORDER NOW <svg><use href="#arr"/></svg></span><div class="url">hobbyag.com/store<small>📍 134 Short Lane, Lykens, PA · 717-805-9815</small></div></div>
+    <div><div class="qr"><img src="qr-store.svg" alt="QR code to hobbyag.com/store"></div><div class="qrlabel">SCAN TO ORDER</div></div>
+  </div>
+</section>
+
+<!-- STORY (1080×1920) — add Instagram's LINK sticker over the dashed box -->
+<section class="slide story" id="story">
+  <div class="photo" style="background-image:url(photos/cattle-sunset.jpg);background-position:12% center"></div><div class="shade"></div>
+  <div class="brand"><span class="logo"><b>HA</b>Hobby Ag Farm</span><span class="count">Lykens, PA</span></div>
+  <div class="content">
+    <span class="kicker">Order online · Pickup or delivery</span>
+    <h1 class="serif">Stock your<br>freezer &amp; fridge.</h1>
+    <p class="lede">Grass-fed beef · Raw A2 milk · Pastured eggs, chicken &amp; pork</p>
+    <div class="arrow">👇</div>
+    <div class="sticker">PLACE “ORDER NOW” LINK STICKER HERE<small>Sticker link: hobbyag.com/store (UTM link in captions.md)</small></div>
+  </div>
+</section>
 </body></html>
